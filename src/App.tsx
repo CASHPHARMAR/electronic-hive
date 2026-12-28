@@ -25,7 +25,7 @@ export default function App() {
         <Route path="/contact" element={<Contact />} />
         <Route path="/faq" element={<Faq />} />
         <Route path="/product/:id" element={<ProductDetail />} />
-        <Route path="/calvin-admin" element={<AdminLayout />}>
+        <Route path="/eh-admin" element={<AdminLayout />}>
           <Route index element={<AdminDashboard />} />
           <Route path="products" element={<AdminProducts />} />
           <Route path="new" element={<AdminNew />} />
@@ -33,7 +33,7 @@ export default function App() {
         </Route>
         <Route path="/reset-password" element={<ResetPassword />} />
         {/* Legacy redirect */}
-        <Route path="/admin/*" element={<Navigate to="/calvin-admin" replace />} />
+        <Route path="/admin/*" element={<Navigate to="/eh-admin" replace />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       <Toaster richColors position="top-right" />

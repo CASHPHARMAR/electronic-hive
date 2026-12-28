@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { DELIVERY_TAGLINE, LOCATION_DISPLAY, LOGO_URL, SITE_NAME } from "@/lib/whatsapp";
 
 interface SeoProps {
   title: string;
@@ -8,8 +9,7 @@ interface SeoProps {
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
-const SITE = "Electronic Hive";
-const DEFAULT_DESC = "Affordable laptops & accessories in Ghana — tested, trusted, fast delivery.";
+const DEFAULT_DESC = `Affordable laptops & accessories at ${LOCATION_DISPLAY} — tested, trusted, ${DELIVERY_TAGLINE.toLowerCase()}.`;
 
 function setMeta(selector: string, attr: string, key: string, value: string) {
   let el = document.head.querySelector<HTMLMetaElement>(selector);
@@ -31,12 +31,19 @@ function setLink(rel: string, href: string) {
   el.setAttribute("href", href);
 }
 
-export function Seo({ title, description = DEFAULT_DESC, image, type = "website", jsonLd }: SeoProps) {
+export function Seo({
+  title,
+  description = DEFAULT_DESC,
+  image,
+  type = "website",
+  jsonLd,
+}: SeoProps) {
   useEffect(() => {
-    const fullTitle = title.includes(SITE) ? title : `${title} — ${SITE}`;
+    const fullTitle = title.includes(SITE_NAME) ? title : `${title} — ${SITE_NAME}`;
     document.title = fullTitle;
     const url = typeof window !== "undefined" ? window.location.href : "";
-    const img = image || `${typeof window !== "undefined" ? window.location.origin : ""}/og-default.jpg`;
+    const origin = typeof window !== "undefined" ? window.location.origin : "";
+    const img = image || `${origin}${LOGO_URL}`;
 
     setMeta('meta[name="description"]', "name", "description", description);
     setMeta('meta[property="og:title"]', "property", "og:title", fullTitle);
@@ -44,7 +51,7 @@ export function Seo({ title, description = DEFAULT_DESC, image, type = "website"
     setMeta('meta[property="og:type"]', "property", "og:type", type);
     setMeta('meta[property="og:url"]', "property", "og:url", url);
     setMeta('meta[property="og:image"]', "property", "og:image", img);
-    setMeta('meta[property="og:site_name"]', "property", "og:site_name", SITE);
+    setMeta('meta[property="og:site_name"]', "property", "og:site_name", SITE_NAME);
     setMeta('meta[name="twitter:card"]', "name", "twitter:card", "summary_large_image");
     setMeta('meta[name="twitter:title"]', "name", "twitter:title", fullTitle);
     setMeta('meta[name="twitter:description"]', "name", "twitter:description", description);
@@ -59,7 +66,9 @@ export function Seo({ title, description = DEFAULT_DESC, image, type = "website"
       ldEl.text = JSON.stringify(jsonLd);
       document.head.appendChild(ldEl);
     }
-    return () => { if (ldEl) ldEl.remove(); };
+    return () => {
+      if (ldEl) ldEl.remove();
+    };
   }, [title, description, image, type, jsonLd]);
 
   return null;

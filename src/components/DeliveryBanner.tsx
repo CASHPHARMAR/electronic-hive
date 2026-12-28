@@ -15,11 +15,16 @@ export function DeliveryBanner() {
       <div className="container mx-auto px-4 py-2 flex items-center justify-between gap-3">
         <p className="flex items-center gap-2 min-w-0">
           <Truck className="h-4 w-4 flex-shrink-0" />
-          <span className="truncate"><strong>Same-day delivery</strong> in Accra · Nationwide via STC</span>
+          <span className="truncate">
+            <strong>Nationwide Delivery</strong> · Pickup at Accra-circle shiphouse
+          </span>
         </p>
         <button
           aria-label="Dismiss"
-          onClick={() => { localStorage.setItem(KEY, "1"); setShow(false); }}
+          onClick={() => {
+            localStorage.setItem(KEY, "1");
+            setShow(false);
+          }}
           className="flex-shrink-0 opacity-80 hover:opacity-100"
         >
           <X className="h-4 w-4" />

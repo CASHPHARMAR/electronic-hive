@@ -21,8 +21,10 @@ export function MobileBottomNav() {
               to={it.to}
               end={it.end}
               className={({ isActive }) =>
-                `flex flex-col items-center justify-center gap-0.5 h-full text-[10px] font-medium transition-colors ${
-                  isActive ? "text-primary" : "text-muted-foreground hover:text-foreground"
+                `relative flex flex-col items-center justify-center gap-0.5 h-full text-[10px] font-medium transition-colors ${
+                  isActive
+                    ? "text-highlight before:absolute before:top-0 before:h-0.5 before:w-8 before:rounded-full before:bg-highlight"
+                    : "text-muted-foreground hover:text-foreground"
                 }`
               }
             >
@@ -39,7 +41,7 @@ export function MobileBottomNav() {
             aria-label="Chat on WhatsApp"
             className="flex flex-col items-center justify-center h-full -mt-4"
           >
-            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-success text-success-foreground shadow-lg">
+            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-success text-success-foreground shadow-lg ring-4 ring-background">
               <MessageCircle className="h-6 w-6" />
             </span>
           </a>
@@ -48,8 +50,10 @@ export function MobileBottomNav() {
           <NavLink
             to="/about"
             className={({ isActive }) =>
-              `flex flex-col items-center justify-center gap-0.5 h-full text-[10px] font-medium transition-colors ${
-                isActive ? "text-primary" : "text-muted-foreground hover:text-foreground"
+              `relative flex flex-col items-center justify-center gap-0.5 h-full text-[10px] font-medium transition-colors ${
+                isActive
+                  ? "text-highlight before:absolute before:top-0 before:h-0.5 before:w-8 before:rounded-full before:bg-highlight"
+                  : "text-muted-foreground hover:text-foreground"
               }`
             }
           >
@@ -61,8 +65,10 @@ export function MobileBottomNav() {
           <NavLink
             to="/contact"
             className={({ isActive }) =>
-              `flex flex-col items-center justify-center gap-0.5 h-full text-[10px] font-medium transition-colors ${
-                isActive ? "text-primary" : "text-muted-foreground hover:text-foreground"
+              `relative flex flex-col items-center justify-center gap-0.5 h-full text-[10px] font-medium transition-colors ${
+                isActive
+                  ? "text-highlight before:absolute before:top-0 before:h-0.5 before:w-8 before:rounded-full before:bg-highlight"
+                  : "text-muted-foreground hover:text-foreground"
               }`
             }
           >
